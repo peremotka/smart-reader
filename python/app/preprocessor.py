@@ -4,6 +4,7 @@ from nltk.tokenize import word_tokenize
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 from collections import Counter
+from operator import itemgetter
 
 from app.config import CEFR_DICTIONARY
 
@@ -126,13 +127,19 @@ def generate_analytical_report(original_text: str, complex_words_with_levels: li
             "level": level
         })
 
+    words_to_learn_sorted = sorted(
+        words_to_learn,
+        key=itemgetter("count"), # фабрика; создает функцию, вызов которой вернет значение по ключу "count"
+        reverse=True
+    )
+
     return {
         "analytics": {
             "total_characters": len(original_text),
             "total_words_count": sum(counts.values()),
             "complex_words_count": len(complex_words_with_levels)
         },
-        "words_to_learn": words_to_learn
+        "words_to_learn": words_to_learn_sorted
     }
 
 def text_pipeline(text:str, user_level: str):
