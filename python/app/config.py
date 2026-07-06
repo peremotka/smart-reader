@@ -14,7 +14,7 @@ PROJECT_NLTK_PATH = os.path.join(BASE_DIR, 'nltk_data')
 nltk.data.path.append(PROJECT_NLTK_PATH)
 
 # Путь к словарю CEFR
-CEFR_DICT_PATH = os.path.join(BASE_DIR, 'app', 'data', 'cefr_dict.json')
+CEFR_DICT_PATH = os.path.join(BASE_DIR, 'data', 'cefr_dict.json')
 
 # ==========================================
 # ЗАГРУЗКА РЕСУРСОВ NLTK

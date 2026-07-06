@@ -2,7 +2,7 @@ import csv
 import json
 
 csv_file_path = 'oxford-5k.csv'
-json_output_path = '../app/data/cefr_dict.json'
+json_output_path = '../data/cefr_dict.json'
 
 cefr_dict = {}
 
