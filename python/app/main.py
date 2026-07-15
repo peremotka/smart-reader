@@ -1,41 +1,28 @@
 from fastapi import FastAPI
 import requests
 import os
-import preprocessor
-from app.preprocessor import generate_analytical_report
-from app.dto import AnalysisRequest
+from dotenv import load_dotenv
+from app.schemas import AnalysisRequest, AnalysisResponse, Analysis
+from app import preprocessor
 
 load_dotenv()
 JAVA_URL = os.getenv("JAVA_SERVICE_URL", "http://localhost:8080")
 
 app = FastAPI()
 
-@app.post("/analyze")
-def analyze_text(request: ResponseDto):
-    return {
-        "analytics": {
-            "total_characters": 1245,
-            "total_words_count": 184,
-            "complex_words_count": 3
-        },
-        "words_to_learn": [
-            {
-                "word": "pipeline",
-                "count": 5,
-                "level": "B1"
-            },
-            {
-                "word": "obsolete",
-                "count": 2,
-                "level": "C1"
-            },
-            {
-                "word": "mitigate",
-                "count": 1,
-                "level": "B2"
-            }
+@app.post("/analyze", response_model=AnalysisResponse)
+def analyze_text(request: AnalysisRequest):
+    return AnalysisResponse(
+        analytics=Analysis(
+            total_characters=1245,
+            total_words_count=184,
+            complex_words_count=3
+        ),
+        words_to_learn=[
+            {"word": "pipeline", "count": 5, "level": "B1"},
+            {"word": "obsolete", "count": 2, "level": "C1"}
         ]
-    }
+    )
 
 @app.get("/trigger-ping")
 def ping():

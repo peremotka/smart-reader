@@ -4,7 +4,6 @@ import com.smartreader.client.NlpApiClient;
 import com.smartreader.dto.AnalysisRequestDto;
 import com.smartreader.dto.AnalysisResponseDto;
 import jakarta.validation.Valid;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,9 +25,9 @@ public class IntegrationController {
     }
 
     @PostMapping("/analyze")
-    public ResponseEntity<AnalysisResponseDto> analyze(@RequestBody @Valid AnalysisRequestDto analysisRequestDto) {
-        return nlpApiClient.
-    }
+    public AnalysisResponseDto analyze(@RequestBody @Valid AnalysisRequestDto analysisRequestDto) {
+        return nlpApiClient.analyzeText(analysisRequestDto);
 
+    }
 
 }
