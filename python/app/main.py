@@ -23,8 +23,3 @@ def analyze_text(request: AnalysisRequest):
             {"word": "obsolete", "count": 2, "level": "C1"}
         ]
     )
-
-@app.get("/trigger-ping")
-def ping():
-    response = requests.post(f"{JAVA_URL}/ping", data="Hello from Python")
-    return {"java_response": response.text}

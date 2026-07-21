@@ -8,7 +8,7 @@ import org.springframework.http.converter.json.MappingJackson2HttpMessageConvert
 import org.springframework.web.client.RestClient;
 
 @Configuration
-public class ClientConfig {
+public class NlpClientConfig {
 
     @Value("${smart-reader.python-service-url}")
     private String pythonServiceUrl;

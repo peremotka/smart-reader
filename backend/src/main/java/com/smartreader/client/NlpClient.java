@@ -8,10 +8,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
 @Service
-public class NlpApiClient {
+public class NlpClient {
     private final RestClient restClient;
 
-    public NlpApiClient(RestClient nlpRestClient) {
+    public NlpClient(RestClient nlpRestClient) {
         this.restClient = nlpRestClient;
     }
 
